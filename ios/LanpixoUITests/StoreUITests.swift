@@ -50,7 +50,9 @@ final class StoreUITests: XCTestCase {
             app.swipeUp()
         }
         XCTAssertTrue(privacy.isHittable)
-        privacy.tap()
+        // Tap the visible label, avoiding the center of a full-width Form row
+        // whose accessibility frame can be stale after a scroll transition.
+        privacy.staticTexts["Privacy information"].tap()
         XCTAssertTrue(app.navigationBars["Privacy"].waitForExistence(timeout: 10))
         capture("en-05-privacy-portrait", app)
         XCUIDevice.shared.orientation = .landscapeLeft
