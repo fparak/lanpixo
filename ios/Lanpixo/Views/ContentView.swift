@@ -242,6 +242,7 @@ struct SettingsView: View {
     @EnvironmentObject var model: AppModel
     @EnvironmentObject var ads: AdService
     @State private var confirming = false
+    @State private var showingPrivacy = false
     var body: some View {
         Form {
             Section(model.text("Appearance", "Görünüm")) {
@@ -256,7 +257,13 @@ struct SettingsView: View {
                 }
             }
             Section(model.text("Privacy and support", "Gizlilik ve destek")) {
-                NavigationLink(model.text("Privacy information", "Gizlilik bilgileri")) { PrivacyView() }
+                Button { showingPrivacy = true } label: {
+                    HStack {
+                        Text(model.text("Privacy information", "Gizlilik bilgileri"))
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
+                    }.foregroundStyle(.primary)
+                }
                 if AdConfiguration.enabled {
                 if ads.privacyRequired {
                     Button(model.text("Ad privacy choices", "Reklam gizlilik tercihleri")) { ads.privacyOptions() }
@@ -287,6 +294,7 @@ struct SettingsView: View {
             }
         }
         .navigationTitle(model.text("Settings", "Ayarlar"))
+        .navigationDestination(isPresented: $showingPrivacy) { PrivacyView() }
         .safeAreaInset(edge: .bottom) { AdBannerSlot(ads: ads) }
         .confirmationDialog(model.text("Delete device records, scan history and speed results?", "Cihaz kayıtları, tarama geçmişi ve hız sonuçları silinsin mi?"), isPresented: $confirming, titleVisibility: .visible) {
             Button(model.text("Delete records", "Kayıtları sil"), role: .destructive) { model.clearRecords() }
