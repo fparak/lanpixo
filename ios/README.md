@@ -1,6 +1,6 @@
 # Lanpixo for iPhone and iPad
 
-Native SwiftUI iOS 17+ source. Bundle ID **com.netora.scanner**, version **0.1.0 (1)**. This follows the owner's fallback identifier choice on 19 November 2026; the Android Play package cannot be renamed in its existing listing.
+Native SwiftUI iOS 17+ source. Bundle ID **com.netora.scanner**, version **0.2.1**, release build **8**. This follows the owner's fallback identifier choice; the Android Play package cannot be renamed in its existing listing. Current release evidence and status: [AD-FREE-RELEASE.md](AD-FREE-RELEASE.md).
 
 ## Implemented source
 
@@ -10,7 +10,7 @@ Native SwiftUI iOS 17+ source. Bundle ID **com.netora.scanner**, version **0.1.0
 - Local device notes and recognition, observation-scoped to prevent IP-based trust transfer. Fresh scans reset recognition; restored lists and changed Wi-Fi are marked stale.
 - Up to 20 local scan summaries and speed results; CSV file export with formula-injection protection; local-record deletion preserves preferences.
 - Optional bounded Clouvider Frankfurt HTTPS speed measurement, about 5.3 MB plus overhead, with no cellular/expensive-network fallback. Short single-connection estimate, not a maximum-capacity measurement.
-- Cancellation on backgrounding/network changes. No login, ads, IAP, backend inventory uploads or tracking SDK in this initial iOS build. Android monetization is not yet ported; use separate iOS AdMob units and consent integration before enabling ads.
+- Cancellation on backgrounding/network changes. The temporary ad-free release has no login, ads, IAP, backend inventory uploads or tracking SDK. Google/UMP dependencies have been removed. Extended checks are free and existing local credits are preserved. Advertising integration from 0.2.0 remains in Git history; restoring it needs a new app update and revised disclosures.
 
 ## Build
 
@@ -30,9 +30,9 @@ The GitHub Actions workflow `../.github/workflows/ios.yml` runs core tests and s
 
 1. Register `com.netora.scanner` under the correct Apple Developer team; verify it is available to that team. No extra network entitlement is assumed. If the identifier belongs to another team, resolve this before signing or uploading.
 2. Create the Lanpixo iOS app record in App Store Connect, SKU `lanpixo-ios`, using the same bundle ID. Do not reuse the Android package as an Apple credential.
-3. Build/archive on macOS with Apple-managed signing, or configure a trusted CI signing environment. Store distribution certificate/profile/API keys in the provider's secret store, never this repository or chat. No signing credentials have been provisioned by this project.
+3. Build/archive on macOS with Apple-managed signing, or use the configured trusted CI signing environment. Distribution certificate/profile/API credentials are in Actions Secrets with owner authorization; never commit their contents.
 4. Validate the archive and upload to App Store Connect. After processing, start internal TestFlight testing before App Review.
-5. Use genuine iPhone/iPad screenshots; Android screenshots are not valid iOS evidence. Publish the separate iOS privacy policy and complete App Privacy, age rating, export-compliance and trader declarations against the actual signed build. No export-compliance exemption is asserted in the project.
+5. Use genuine iPhone/iPad screenshots; Android screenshots are not valid iOS evidence. Keep the separate iOS privacy policy, App Privacy, age rating, export-compliance and trader declarations aligned with the actual signed build. The current app uses OS HTTPS and declares no non-exempt encryption.
 
 ## Physical-device acceptance
 

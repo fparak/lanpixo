@@ -1,5 +1,7 @@
 # Lanpixo iOS — release preparation, 19 November 2026
 
+**Current status, 10 December 2026:** ad-free 0.2.1 (8) replaced the withdrawn advertising submission and is Waiting for Review. Current verification and scope are in [AD-FREE-RELEASE.md](AD-FREE-RELEASE.md). The sections below preserve the original 0.1.0 preparation history.
+
 ## Subsequent owner testing and advertising work
 
 The owner subsequently installed TestFlight 0.1.0 (3), reported that all devices matched the router list, and reported no functional problems. These are owner-reported results, not an independent device inspection. The remaining sections below preserve the original ad-free release-preparation history. Advertising version 0.2.0 has separate verification and release gates in `ADS-TEST-PLAN.md`; the old privacy statement and screenshots must not be assumed to cover it.
@@ -58,3 +60,9 @@ The separate bilingual advertising policy is public and exact-content checked ov
 Store draft version is now 0.2.0. English/Turkish descriptions disclose rewarded credits, non-personalized banners and occasional interstitials; obsolete ad-free App Review notes were replaced. The age questionnaire declares Advertising=Yes, no shared real-world location or dating features, and retains the owner-selected 18+ override. Store screenshots/content-rights and the final submission readiness pass remain separate; do not infer App Review approval from TestFlight availability.
 
 Apple finished processing 0.2.0 (5); it was added to the existing Lanpixo Device Tests group and visibly showed Testing. Local proof: ios/qa/ads-live-build5-testing.jpg. The IPA has LanpixoAdEnvironment=live and uses the provided iOS units; release defaults outside the explicit live archive workflow remain test for safer development. No live-ad interaction was performed by the agent.
+
+## App Store submission — 10 December 2026
+
+Version 0.2.0 build 5 was submitted under the owner’s explicit instruction. App Store Connect showed 1 Item Submitted and Waiting for Review, submission 49381cc6-e176-4929-905d-fd06971ca4e4. Pricing was completed as free and availability set to all 175 countries/regions plus future regions. Distribution is for iPhone/iPad; untested Apple Silicon Mac and Vision Pro availability was deselected. Automatic release after approval remains selected. Screenshot proof and compact status are under qa/app-store-submitted-20261210.jpg and qa/app-store-submission-20261210.json.
+
+AdMob now displays a temporary account suspension for invalid traffic. Test-app settings are inaccessible, so the requested server-side test-mode deactivation could not be performed and must not be reported as completed. The owner was informed and explicitly requested proceeding with the existing binary. Live ad revenue/readiness is not confirmed. No appeal, account change or bypass was attempted.

@@ -1,4 +1,6 @@
-# iOS QA — 19 November 2026
+# iOS QA — current release 10 December 2026
+
+Current release is ad-free **0.2.1 (8)**. Simulator/device builds, core tests, signed upload, four UI cases on each of iPhone/iPad and a separate privacy opening/dismissal regression passed. The actual IPA contains no Google/UMP SDK or ad identifiers. App Store submission is Waiting for Review; the build is assigned to the existing internal TestFlight group. See [AD-FREE-RELEASE.md](AD-FREE-RELEASE.md) for exact source, run IDs, binary hash, privacy changes and limitations. Notes below are historical and do not replace this current status.
 
 ## Current release preparation — build 3
 
