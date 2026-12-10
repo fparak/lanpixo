@@ -12,10 +12,10 @@ on:
         required: true
         default: false
       ads_mode:
-        description: Use Google test units until physical ad testing is confirmed
+        description: Advertising disabled for this release
         type: choice
-        options: [test, live]
-        default: test
+        options: [disabled]
+        default: disabled
 permissions:
   contents: read
 jobs:

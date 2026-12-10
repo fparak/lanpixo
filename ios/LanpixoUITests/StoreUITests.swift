@@ -41,6 +41,8 @@ final class StoreUITests: XCTestCase {
         capture("en-03-history-portrait", app)
         tab("Settings", app: app)
         XCTAssertTrue(app.staticTexts["Language"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["Test rewarded ad"].exists)
+        XCTAssertFalse(app.buttons["Refresh ad consent"].exists)
         capture("en-04-settings-portrait", app)
         let privacy = app.buttons["Privacy information"].firstMatch
         for _ in 0..<6 {

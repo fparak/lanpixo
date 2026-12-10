@@ -172,7 +172,7 @@ import Network
             guard try current.subnet.contains(ip) else { status = "changed"; return }
             snapshot = current
         } catch { status = "wifi"; return }
-        if advanced, !ads.reserveCredit() { status = "credit"; snapshot = nil; return }
+        if advanced, AdConfiguration.enabled, !ads.reserveCredit() { status = "credit"; snapshot = nil; return }
         busy = true; status = "ports"; portResults = [:]
         let id = UUID(); runID = id
         operation = Task {
@@ -186,7 +186,7 @@ import Network
                 portResults[port] = result
             }
             guard runID == id else { return }
-            if advanced { ads.finishCredit(completed: true); ads.completedScan() }
+            if advanced, AdConfiguration.enabled { ads.finishCredit(completed: true); ads.completedScan() }
             busy = false; snapshot = nil; operation = nil; status = "complete"
         }
     }
