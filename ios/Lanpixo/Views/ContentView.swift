@@ -234,7 +234,6 @@ struct HistoryView: View {
                 }.padding(.vertical, 4)
             }
         }.navigationTitle(model.text("History", "Geçmiş"))
-            .safeAreaInset(edge: .bottom) { AdBannerSlot(ads: ads) }
     }
 }
 
@@ -262,8 +261,8 @@ struct SettingsView: View {
                         Text(model.text("Privacy information", "Gizlilik bilgileri"))
                         Spacer()
                         Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
-                    }.foregroundStyle(.primary)
-                }
+                    }.foregroundStyle(.primary).contentShape(Rectangle())
+                }.buttonStyle(.plain)
                 if AdConfiguration.enabled {
                 if ads.privacyRequired {
                     Button(model.text("Ad privacy choices", "Reklam gizlilik tercihleri")) { ads.privacyOptions() }
@@ -294,8 +293,15 @@ struct SettingsView: View {
             }
         }
         .navigationTitle(model.text("Settings", "Ayarlar"))
-        .navigationDestination(isPresented: $showingPrivacy) { PrivacyView() }
-        .safeAreaInset(edge: .bottom) { AdBannerSlot(ads: ads) }
+        .sheet(isPresented: $showingPrivacy) {
+            NavigationStack {
+                PrivacyView().toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(model.text("Done", "Tamam")) { showingPrivacy = false }
+                    }
+                }
+            }
+        }
         .confirmationDialog(model.text("Delete device records, scan history and speed results?", "Cihaz kayıtları, tarama geçmişi ve hız sonuçları silinsin mi?"), isPresented: $confirming, titleVisibility: .visible) {
             Button(model.text("Delete records", "Kayıtları sil"), role: .destructive) { model.clearRecords() }
         }

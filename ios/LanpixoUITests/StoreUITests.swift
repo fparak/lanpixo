@@ -55,6 +55,7 @@ final class StoreUITests: XCTestCase {
         privacy.staticTexts["Privacy information"].tap()
         XCTAssertTrue(app.navigationBars["Privacy"].waitForExistence(timeout: 10))
         capture("en-05-privacy-portrait", app)
+        app.buttons["Done"].tap()
         XCUIDevice.shared.orientation = .landscapeLeft
         let landscape = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             let bounds = app.windows.firstMatch.frame
@@ -69,6 +70,24 @@ final class StoreUITests: XCTestCase {
         capture("en-07-speed-landscape", app)
         app.terminate()
         XCUIDevice.shared.orientation = .portrait
+    }
+
+    func testAdFreePrivacyPresentation() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-language", "en", "-theme", "light"]
+        XCUIDevice.shared.orientation = .portrait
+        app.launch()
+        XCTAssertTrue(app.buttons["Scan network"].waitForExistence(timeout: 30))
+        tab("Settings", app: app)
+        let privacy = app.buttons["Privacy information"].firstMatch
+        XCTAssertTrue(privacy.waitForExistence(timeout: 15))
+        privacy.tap()
+        XCTAssertTrue(app.navigationBars["Privacy"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Done"].exists)
+        XCTAssertFalse(app.buttons["Test rewarded ad"].exists)
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.staticTexts["Language"].waitForExistence(timeout: 10))
+        app.terminate()
     }
 
     func testTurkishDarkScreens() throws {
